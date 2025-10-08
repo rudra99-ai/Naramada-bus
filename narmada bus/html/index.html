@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maa Narmada Bus Service</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #003366;
+      background: url('bus.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: rgba(224, 240, 255, 0.9);
+    }
+    .logo-container img {
+      width: 80px;
+      height: auto;
+      margin-right: 10px;
+    }
+    .logo-container h1 {
+      font-size: 1.8rem;
+      margin: 0;
+      color: #003366;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+    .hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .search-section {
+      padding: 30px 20px;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+    .search-form label {
+      margin: 10px;
+      display: inline-block;
+    }
+    .search-form input[type="text"],
+    .search-form input[type="date"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-left: 5px;
+    }
+    .search-form button {
+      padding: 10px 20px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .search-form button:hover {
+      background-color: #005fa3;
+    }
+    .footer {
+      background-color: rgba(224, 240, 255, 0.9);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+    .event-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #003366;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+ 
+  <header class="header">
+    <div class="logo-container">
+      <img src="logo.jpg" alt="Maa Narmada Logo" />
+      <h1>Maa Narmada Bus Service</h1>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Comfortable & Safe Journeys</h2>
+    <p>Book your seat now or plan your next event trip!</p>
+  </section>
+
+  <section class="search-section">
+    <form action="search_results.html" method="GET" class="search-form">
+
+      <label>From:
+        <input type="text" name="from" placeholder="From" required />
+      </label>
+
+      <label>To:
+        <input type="text" name="to" placeholder="To" required />
+      </label>
+
+      <label>Date:
+        <input type="date" name="date" required />
+      </label>
+
+      <button type="submit">Search Buses</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Maa Narmada Bus Service. All rights reserved.</p>
+    <a href="/event-booking" class="event-link">Book Event Trip</a>
+  </footer>
+  
+
+
+</body>
+</html>

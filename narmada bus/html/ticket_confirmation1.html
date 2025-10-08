@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Booking - Maa Narmada Bus Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eaf3ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0077cc;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    main {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #003366;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .proceed-btn {
+      background-color: #0077cc;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .proceed-btn:hover {
+      background-color: #005fa3;
+    }
+    .highlight {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Review Booking</h1>
+  </header>
+  <main>
+    <div class="section">
+      <h2>Trip Details</h2>
+      <p><strong>From:</strong> Nasrullaganj</p>
+      <p><strong>To:</strong> Indore</p>
+      <p><strong>Date:</strong> 14 July</p>
+      <p><strong>Departure:</strong> 8:40 AM</p>
+      <p><strong>Arrival:</strong> 1:00 PM</p>
+    </div>
+
+    <div class="section">
+      <h2>Passenger Details</h2>
+      <p><strong>Name:</strong> Mr. Rudra Sharma</p>
+      <p><strong>Age:</strong> 18yrs</p>
+      <p><strong>Seat:</strong> 13 LB</p>
+    </div>
+
+    <div class="section">
+      <h2>Enter Contact Details to Get Ticket</h2>
+      <label for="phone">Mobile Number</label>
+      <input type="tel" id="phone" placeholder="Enter your mobile number">
+
+      <label for="email">Email ID</label>
+      <input type="email" id="email" placeholder="Enter your email address">
+
+      <p class="highlight">RIDE800 Applied! Save ₹32</p>
+      <p>Total Fare: ₹260.50</p>
+    </div>
+
+    <button class="proceed-btn" onclick="goToPayment()">Proceed To Pay</button>
+  </main>
+
+  <script>
+    function goToPayment() {
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!phone || !email) {
+        alert('Please enter both mobile number and email ID');
+        return;
+      }
+
+      window.location.href = `paytm_gateway.html?phone=${encodeURIComponent(phone)}&email=${encodeURIComponent(email)}`;
+    }
+  </script>
+</body>
+</html>

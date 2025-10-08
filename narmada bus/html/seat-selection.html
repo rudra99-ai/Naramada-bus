@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Booking - Maa Narmada Bus Service</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f8ff;
+      color: #003366;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .seat-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+    .seat {
+      width: 60px;
+      height: 60px;
+      background-color: #fff;
+      border: 2px solid #0077cc;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 60px;
+      font-weight: bold;
+      color: #0077cc;
+      cursor: pointer;
+    }
+    .seat.selected {
+      background-color: #0077cc;
+      color: white;
+    }
+    .seat.booked {
+      background-color: #999;
+      color: white;
+      cursor: not-allowed;
+    }
+    .legend {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+    .legend div {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #0077cc;
+    }
+    .selected-box { background-color: #0077cc; }
+    .booked-box { background-color: #999; }
+    button {
+      padding: 10px 25px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin: 30px auto 10px;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Select Your Seat</h1>
+
+    <div class="seat-layout" id="seatLayout"></div>
+
+    <input type="hidden" id="selectedSeats" required>
+    <button onclick="payNow()">Proceed to Payment</button>
+
+    <div class="legend">
+      <div><div class="legend-box"></div> Available</div>
+      <div><div class="legend-box selected-box"></div> Selected</div>
+      <div><div class="legend-box booked-box"></div> Booked</div>
+    </div>
+  </div>
+
+  <script>
+    const layout = document.getElementById('seatLayout');
+    const selectedSeatsInput = document.getElementById('selectedSeats');
+
+    const seatRows = [
+      ['A1', 'A2', '', 'A3', 'A4'],
+      ['B1', 'B2', '', 'B3', 'B4'],
+      ['C1', 'C2', '', 'C3', 'C4'],
+      ['D1', 'D2', '', 'D3', 'D4'],
+      ['E1', 'E2', '', 'E3', 'E4'],
+      ['F1', 'F2', '', 'F3', 'F4'],
+      ['G1', 'G2', '', 'G3', 'G4'],
+      ['H1', 'H2', '', 'H3', 'H4'],
+      ['I1', 'I2', '', 'I3', 'I4'],
+      ['J1', 'J2', '', 'J3', 'J4'],
+      ['K1','K2','K3','K4','K5','K6']
+    ];
+
+    seatRows.forEach(row => {
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'row';
+      row.forEach(seat => {
+        if (seat === '') {
+          const space = document.createElement('div');
+          space.style.width = '60px';
+          space.style.height = '60px';
+          rowDiv.appendChild(space);
+        } else {
+          const seatDiv = document.createElement('div');
+          seatDiv.className = 'seat';
+          seatDiv.textContent = seat;
+          rowDiv.appendChild(seatDiv);
+        }
+      });
+      layout.appendChild(rowDiv);
+    });
+
+    document.querySelectorAll('.seat').forEach(seat => {
+      seat.addEventListener('click', () => {
+        if (!seat.classList.contains('booked')) {
+          seat.classList.toggle('selected');
+          const selected = [...document.querySelectorAll('.seat.selected')].map(s => s.textContent);
+          selectedSeatsInput.value = selected.join(',');
+        }
+      });
+    });
+
+    function payNow() {
+      const seats = selectedSeatsInput.value;
+      if (!seats) return alert("Please select at least one seat");
+
+      var options = {
+        key: "rzp_test_1234567890", // Replace with your Razorpay key
+        amount: 220 * seats.split(',').length * 100,
+        currency: "INR",
+        name: "Maa Narmada Bus Service",
+        description: "Seat Booking",
+        handler: function (response) {
+          alert("Payment successful!\nBooking ID: " + response.razorpay_payment_id);
+          window.location.href = "/ticket.html?seats=" + encodeURIComponent(seats);
+        },
+        prefill: {
+          name: "",
+          email: "",
+          contact: ""
+        },
+        theme: {
+          color: "#0077cc"
+        }
+      };
+      var rzp = new Razorpay(options);
+      rzp.open();
+    }
+ 
+
+  </script>
+</body>
+</html>

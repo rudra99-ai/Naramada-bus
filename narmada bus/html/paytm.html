@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Payment Gateway - Maa Narmada Bus Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9faff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .payment-box {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      max-width: 400px;
+      text-align: center;
+    }
+    .payment-box h2 {
+      color: #0077cc;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .btn {
+      background-color: #0077cc;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-box">
+    <h2>Pay with Card / UPI</h2>
+    <input type="text" placeholder="Card/UPI ID" required />
+    <input type="text" placeholder="Cardholder Name" required />
+    <input type="text" placeholder="Expiry Date (MM/YY)" required />
+    <input type="text" placeholder="CVV / PIN" required />
+    <button class="btn" onclick="confirmPayment()">Pay ₹220</button>
+  </div>
+
+  <script>
+    function confirmPayment() {
+      alert("Payment Successful!\nYour ticket has been booked.");
+      window.location.href = "ticket-confirmation.html";
+    }
+  </script>
+</body>
+</html>

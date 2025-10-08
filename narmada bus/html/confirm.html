@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Confirmed - Maa Narmada Bus Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f9ff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .ticket {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    .ticket h1 {
+      color: #0077cc;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .info {
+      margin-bottom: 15px;
+    }
+    .info strong {
+      color: #003366;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <h1>🎟️ Ticket Confirmed!</h1>
+    <p class="success">Your ticket has been successfully booked.</p>
+
+    <div class="info"><strong>From:</strong> Nasrullaganj</div>
+    <div class="info"><strong>To:</strong> Indore</div>
+    <div class="info"><strong>Date:</strong> 14 July</div>
+    <div class="info"><strong>Departure:</strong> 8:40 AM</div>
+    <div class="info"><strong>Arrival:</strong> 1:00 PM</div>
+    <div class="info"><strong>Passenger:</strong> Mr. Rudra Sharma (18 yrs)</div>
+    <div class="info"><strong>Seat No:</strong> 13 LB</div>
+
+    <div class="info" id="contact-msg"></div>
+
+    <button class="btn" onclick="window.print()">Print Ticket</button>
+    <button class="btn" onclick="window.location.href='index.html'">Back to Home</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const phone = params.get('phone');
+    const email = params.get('email');
+
+    const contactDiv = document.getElementById("contact-msg");
+    if (phone && email) {
+      contactDiv.innerHTML = `<strong>Confirmation sent to:</strong><br>📱 ${phone}<br>📧 ${email}`;
+    }
+  </script>
+</body>
+</html>
